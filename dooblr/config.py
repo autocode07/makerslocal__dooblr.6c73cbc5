@@ -98,12 +98,6 @@ class MeasurementConfig(object):
         for measurement in self._config:
             self.measurements[measurement] = {}
 
-            if "fields" not in self._config[measurement]:
-                raise DooblrConfigError("Measurement {m} does not contain required property 'fields'".format(
-                    m=measurement))
-            else:
-                self.measurements[measurement]["fields"] = self._listify(self._config[measurement]["fields"])
-
             if "topics" not in self._config[measurement]:
                 raise DooblrConfigError("Measurement {m} does not contain required property 'topics'".format(
                     m=measurement))
