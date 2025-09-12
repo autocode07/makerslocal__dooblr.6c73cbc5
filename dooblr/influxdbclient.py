@@ -22,11 +22,27 @@ class InfluxDBClient(object):
             self._logger.warning("Unable to create database '{db}': {e}".format(db=database, e=e))
 
     def write(self, data_dict):
+        """TODO: Implement this function"""
+        # Validate the input data
+        self._validate_data(data_dict)
+    
+        # Transform data_dict into the format expected by InfluxDB
+        point = {
+            "measurement": data_dict["measurement"],
+            "fields": data_dict["fields"]
+        }
+    
+        # Add tags if they exist
+        if "tags" in data_dict:
+            point["tags"] = data_dict["tags"]
+    
+        # Write the data point to InfluxDB
         try:
-            self._validate_data(data_dict)
-        except SchemaError as e:
-            self._logger.error("Data in InfluxDB write() is not valid: {e}".format(e=e))
-        self._client.write_points([data_dict])
+            self._client.write_points([point])
+            self._logger.info("Successfully wrote data point to measurement '{}'".format(data_dict["measurement"]))
+        except InfluxDBClientError as e:
+            self._logger.error("Failed to write data to InfluxDB: {}".format(e))
+            raise DooblrInfluxDBError("Failed to write data to InfluxDB: {}".format(e))
 
     @staticmethod
     def _validate_data(data_dict):
