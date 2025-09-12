@@ -29,8 +29,6 @@ class MqttClient(object):
         for topic in topics:
             print(topic)
             result, mid = self._paho_client.subscribe(topic)
-            if not result == mqtt.MQTT_ERR_SUCCESS:
-                raise DooblrMqttError("Unable to subscribe to topic {t} for '{m}'".format(t=topic, m=name))
             self._mid[mid] = {'topic': topic, 'measurement': name}
         self._measurements[name] = {'topics': topics, 'fields': fields, 'tags': tags}
 
