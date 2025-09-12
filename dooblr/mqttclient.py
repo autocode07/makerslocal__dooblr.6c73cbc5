@@ -5,7 +5,8 @@ import json
 
 class DooblrMqttError(Exception):
     def __init__(self, *args, **kwargs):
-        Exception.__init__(self, *args, **kwargs)
+        """TODO: Implement this function"""
+        super(DooblrMqttError, self).__init__(*args, **kwargs)
 
 
 class MqttClient(object):
