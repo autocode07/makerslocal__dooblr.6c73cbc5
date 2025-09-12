@@ -44,7 +44,7 @@ class MqttClient(object):
             for topic in self._measurements[measurement]["topics"]:
                 if mqtt.topic_matches_sub(topic, message.topic):
                     try:
-                        parsed_message = self._parse_message(measurement, message.payload)
+                        pass
                     except DooblrMqttError as e:
                         self._logger.error("Parsing failed: {e}".format(e=e))
                     else:
