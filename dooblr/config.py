@@ -85,10 +85,6 @@ class MeasurementConfig(object):
         self._config = None
         self.measurements = {}
 
-    def load(self, filepath):
-        with open(filepath, 'r') as config_file:
-            self._parse(config_file.read())
-
     def _parse(self, config_text):
         self._config = yaml.safe_load(config_text)
         if self._config is None:
