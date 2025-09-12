@@ -39,7 +39,6 @@ class MqttClient(object):
                                                                                t=self._mid[mid]["topic"]))
 
     def _on_message(self, client, userdata, message):
-        self._logger.debug("Received message on topic {t}: {m}".format(t=message.topic, m=message.payload))
         for measurement in self._measurements:
             for topic in self._measurements[measurement]["topics"]:
                 if mqtt.topic_matches_sub(topic, message.topic):
@@ -52,6 +51,7 @@ class MqttClient(object):
                             self._logger.error("Callback is not callable.")
                         else:
                             self._callback(parsed_message)
+        self._logger.debug("Received message on topic {t}: {m}".format(t=message.topic, m=message.payload))
 
     def _parse_message(self, measurement_name, message_string):
         parsed_message = {"measurement": measurement_name,
