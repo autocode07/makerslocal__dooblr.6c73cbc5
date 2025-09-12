@@ -51,8 +51,6 @@ class MainConfig(object):
             return
 
         self._config = self._dict_merge(config, DEFAULT_MAIN_CONFIG)
-
-        self.mqtt_host = self._config["mqtt"].get("host")
         self.mqtt_port = self._config["mqtt"].get("port")
 
         self.influx_host = self._config["influxdb"].get("host")
