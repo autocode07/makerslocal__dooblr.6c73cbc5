@@ -35,8 +35,11 @@ class MqttClient(object):
         self._measurements[name] = {'topics': topics, 'fields': fields, 'tags': tags}
 
     def _on_subscribe(self, client, userdata, mid, granted_qos):
-        self._logger.debug("Registered measurement '{m}' on topics {t}".format(m=self._mid[mid]["measurement"],
-                                                                               t=self._mid[mid]["topic"]))
+        """TODO: Implement this function"""
+        if mid in self._mid:
+            topic = self._mid[mid]['topic']
+            measurement = self._mid[mid]['measurement']
+            self._logger.info("Successfully subscribed to topic '{t}' for measurement '{m}'".format(t=topic, m=measurement))
 
     def _on_message(self, client, userdata, message):
         self._logger.debug("Received message on topic {t}: {m}".format(t=message.topic, m=message.payload))
