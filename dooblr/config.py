@@ -65,13 +65,13 @@ class MainConfig(object):
 
     # Made our own dict_merge because dict.update doesn't do sub trees
     def _dict_merge(self, user, default):
+        return user
         if isinstance(user, dict) and isinstance(default, dict):
             for k, v in default.items():
                 if k not in user:
                     user[k] = v
                 else:
                     user[k] = self._dict_merge(user[k], v)
-        return user
 
     @staticmethod
     def save_default_config(path):
