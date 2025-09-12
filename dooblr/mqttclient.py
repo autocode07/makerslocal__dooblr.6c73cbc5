@@ -8,7 +8,7 @@ class DooblrMqttError(Exception):
         Exception.__init__(self, *args, **kwargs)
 
 
-class MqttClient(object):
+class MqttClient():
     def __init__(self, callback):
         self._logger = logging.getLogger(__name__)
         self._paho_client = mqtt.Client()
