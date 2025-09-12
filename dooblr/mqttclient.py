@@ -39,19 +39,32 @@ class MqttClient(object):
                                                                                t=self._mid[mid]["topic"]))
 
     def _on_message(self, client, userdata, message):
-        self._logger.debug("Received message on topic {t}: {m}".format(t=message.topic, m=message.payload))
-        for measurement in self._measurements:
-            for topic in self._measurements[measurement]["topics"]:
-                if mqtt.topic_matches_sub(topic, message.topic):
-                    try:
-                        parsed_message = self._parse_message(measurement, message.payload)
-                    except DooblrMqttError as e:
-                        self._logger.error("Parsing failed: {e}".format(e=e))
-                    else:
-                        if not callable(self._callback):
-                            self._logger.error("Callback is not callable.")
-                        else:
-                            self._callback(parsed_message)
+        """TODO: Implement this function"""
+        try:
+            # Find the measurement name for this topic
+            measurement_name = None
+            for mid, info in self._mid.items():
+                if info['topic'] == message.topic:
+                    measurement_name = info['measurement']
+                    break
+        
+            if measurement_name is None:
+                self._logger.error("Received message on unknown topic: {topic}".format(topic=message.topic))
+                return
+        
+            # Decode the message payload
+            message_string = message.payload.decode('utf-8')
+        
+            # Parse the message
+            parsed_message = self._parse_message(measurement_name, message_string)
+        
+            # Call the callback with the parsed message
+            self._callback(parsed_message)
+        
+        except DooblrMqttError as e:
+            self._logger.error("Error processing message: {error}".format(error=str(e)))
+        except Exception as e:
+            self._logger.error("Unexpected error processing message: {error}".format(error=str(e)))
 
     def _parse_message(self, measurement_name, message_string):
         parsed_message = {"measurement": measurement_name,
