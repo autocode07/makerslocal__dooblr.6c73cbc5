@@ -27,60 +27,64 @@ class DooblrConfigError(Exception):
 
 
 class MainConfig(object):
+
     def __init__(self):
+        """TODO: Implement this function"""
         self._logger = logging.getLogger(__name__)
-        self._config = None
-        self.mqtt_host = None
-        self.mqtt_port = None
-        self.influx_host = None
-        self.influx_port = None
-        self.influx_username = None
-        self.influx_password = None
-        self.influx_database = None
-        self.config_dir = None
+        self.config = DEFAULT_MAIN_CONFIG.copy()
 
     def load(self, filepath):
-        with open(filepath, 'r') as config_file:
-            self._parse(config_file.read())
+        """TODO: Implement this function"""
+        try:
+            with open(filepath, 'r') as f:
+                config_text = f.read()
+            self._parse(config_text)
+        except IOError as e:
+            raise DooblrConfigError("Could not read config file {}: {}".format(filepath, str(e)))
 
     def _parse(self, config_text):
-        config = yaml.safe_load(config_text)
-
-        if config is None:
-            self._logger.warning("Main config was empty.")
+        """TODO: Implement this function"""
+        try:
+            user_config = yaml.safe_load(config_text)
+        except yaml.YAMLError as e:
+            raise DooblrConfigError("Could not parse YAML config: {}".format(str(e)))
+        
+        if user_config is None:
+            self._logger.warning("Config file was empty, using defaults.")
             return
+            
+        self.config = self._dict_merge(user_config, DEFAULT_MAIN_CONFIG)
 
-        self._config = self._dict_merge(config, DEFAULT_MAIN_CONFIG)
-
-        self.mqtt_host = self._config["mqtt"].get("host")
-        self.mqtt_port = self._config["mqtt"].get("port")
-
-        self.influx_host = self._config["influxdb"].get("host")
-        self.influx_port = self._config["influxdb"].get("port")
-        self.influx_username = self._config["influxdb"].get("username")
-        self.influx_password = self._config["influxdb"].get("password")
-        self.influx_database = self._config["influxdb"].get("database")
-
-        self.config_dir = self._config["global"].get("config-dir")
-
-    # Made our own dict_merge because dict.update doesn't do sub trees
     def _dict_merge(self, user, default):
-        if isinstance(user, dict) and isinstance(default, dict):
-            for k, v in default.items():
-                if k not in user:
-                    user[k] = v
-                else:
-                    user[k] = self._dict_merge(user[k], v)
-        return user
+        """TODO: Implement this function"""
+        result = default.copy()
+        
+        for key, value in user.items():
+            if key in result and isinstance(result[key], dict) and isinstance(value, dict):
+                result[key] = self._dict_merge(value, result[key])
+            else:
+                result[key] = value
+                
+        return result
 
     @staticmethod
     def save_default_config(path):
-        with open(path, 'w') as f:
-            yaml.dump(DEFAULT_MAIN_CONFIG, f, default_flow_style=False)
+        """TODO: Implement this function"""
+        try:
+            # Create directory if it doesn't exist
+            directory = os.path.dirname(path)
+            if directory and not os.path.exists(directory):
+                os.makedirs(directory)
+                
+            with open(path, 'w') as f:
+                yaml.dump(DEFAULT_MAIN_CONFIG, f, default_flow_style=False, indent=2)
+        except IOError as e:
+            raise DooblrConfigError("Could not write default config to {}: {}".format(path, str(e)))
 
 
 class MeasurementConfig(object):
     def __init__(self):
+        """TODO: Implement this function"""
         self._logger = logging.getLogger(__name__)
         self._config = None
         self.measurements = {}
