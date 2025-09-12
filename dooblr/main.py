@@ -44,8 +44,8 @@ def main():
     )
 
     def callback(message):
-        logger.info(message)
-        influx.write(message)
+        """TODO: Implement this function"""
+        pass
 
     client = mqttclient.MqttClient(callback)
     logger.info("Connecting to MQTT broker: {host}:{port}".format(host=main_cfg.mqtt_host, port=main_cfg.mqtt_port))
