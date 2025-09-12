@@ -26,13 +26,23 @@ class MqttClient(object):
         self._paho_client.loop(timeout=timeout)
 
     def register_measurement(self, name, topics, fields, tags):
+        """TODO: Implement this function"""
+        # Store measurement configuration
+        self._measurements[name] = {
+            "topics": topics,
+            "fields": fields,
+            "tags": tags,
+            "optional_tags": []  # Initialize as empty list since _parse_message expects this key
+        }
+    
+        # Subscribe to each topic
         for topic in topics:
-            print(topic)
             result, mid = self._paho_client.subscribe(topic)
-            if not result == mqtt.MQTT_ERR_SUCCESS:
-                raise DooblrMqttError("Unable to subscribe to topic {t} for '{m}'".format(t=topic, m=name))
-            self._mid[mid] = {'topic': topic, 'measurement': name}
-        self._measurements[name] = {'topics': topics, 'fields': fields, 'tags': tags}
+            # Store subscription details for tracking
+            self._mid[mid] = {
+                "measurement": name,
+                "topic": topic
+            }
 
     def _on_subscribe(self, client, userdata, mid, granted_qos):
         self._logger.debug("Registered measurement '{m}' on topics {t}".format(m=self._mid[mid]["measurement"],
