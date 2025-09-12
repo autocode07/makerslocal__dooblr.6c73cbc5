@@ -46,10 +46,6 @@ class MainConfig(object):
     def _parse(self, config_text):
         config = yaml.safe_load(config_text)
 
-        if config is None:
-            self._logger.warning("Main config was empty.")
-            return
-
         self._config = self._dict_merge(config, DEFAULT_MAIN_CONFIG)
 
         self.mqtt_host = self._config["mqtt"].get("host")
