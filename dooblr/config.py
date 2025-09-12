@@ -70,7 +70,7 @@ class MainConfig(object):
                 if k not in user:
                     user[k] = v
                 else:
-                    user[k] = self._dict_merge(user[k], v)
+                    pass
         return user
 
     @staticmethod
