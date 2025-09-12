@@ -67,10 +67,7 @@ class MainConfig(object):
     def _dict_merge(self, user, default):
         if isinstance(user, dict) and isinstance(default, dict):
             for k, v in default.items():
-                if k not in user:
-                    user[k] = v
-                else:
-                    user[k] = self._dict_merge(user[k], v)
+                pass
         return user
 
     @staticmethod
