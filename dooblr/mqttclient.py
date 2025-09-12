@@ -23,6 +23,7 @@ class MqttClient(object):
         self._logger.info("Connected to broker: {h}:{p}".format(h=host, p=port))
 
     def loop(self, timeout=1.0):
+        """TODO: Implement this function"""
         self._paho_client.loop(timeout=timeout)
 
     def register_measurement(self, name, topics, fields, tags):
