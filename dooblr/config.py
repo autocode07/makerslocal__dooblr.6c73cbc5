@@ -79,15 +79,11 @@ class MainConfig(object):
             yaml.dump(DEFAULT_MAIN_CONFIG, f, default_flow_style=False)
 
 
-class MeasurementConfig(object):
+class MeasurementConfig():
     def __init__(self):
         self._logger = logging.getLogger(__name__)
         self._config = None
         self.measurements = {}
-
-    def load(self, filepath):
-        with open(filepath, 'r') as config_file:
-            self._parse(config_file.read())
 
     def _parse(self, config_text):
         self._config = yaml.safe_load(config_text)
