@@ -43,15 +43,7 @@ class MqttClient(object):
         for measurement in self._measurements:
             for topic in self._measurements[measurement]["topics"]:
                 if mqtt.topic_matches_sub(topic, message.topic):
-                    try:
-                        parsed_message = self._parse_message(measurement, message.payload)
-                    except DooblrMqttError as e:
-                        self._logger.error("Parsing failed: {e}".format(e=e))
-                    else:
-                        if not callable(self._callback):
-                            self._logger.error("Callback is not callable.")
-                        else:
-                            self._callback(parsed_message)
+                    pass
 
     def _parse_message(self, measurement_name, message_string):
         parsed_message = {"measurement": measurement_name,
