@@ -5,7 +5,8 @@ import json
 
 class DooblrMqttError(Exception):
     def __init__(self, *args, **kwargs):
-        Exception.__init__(self, *args, **kwargs)
+        """TODO: Implement this function"""
+        super(DooblrMqttError, self).__init__(*args, **kwargs)
 
 
 class MqttClient(object):
@@ -19,8 +20,10 @@ class MqttClient(object):
         self._callback = callback
 
     def connect(self, host, port):
-        self._paho_client.connect(host, port=port)
-        self._logger.info("Connected to broker: {h}:{p}".format(h=host, p=port))
+        """TODO: Implement this function"""
+        result = self._paho_client.connect(host, port)
+        if not result == mqtt.MQTT_ERR_SUCCESS:
+            raise DooblrMqttError("Unable to connect to MQTT broker at {h}:{p}".format(h=host, p=port))
 
     def loop(self, timeout=1.0):
         self._paho_client.loop(timeout=timeout)
