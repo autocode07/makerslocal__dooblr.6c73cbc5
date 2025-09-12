@@ -81,6 +81,7 @@ class MainConfig(object):
 
 class MeasurementConfig(object):
     def __init__(self):
+        """TODO: Implement this function"""
         self._logger = logging.getLogger(__name__)
         self._config = None
         self.measurements = {}
