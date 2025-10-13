@@ -80,10 +80,9 @@ class MainConfig(object):
 
 
 class MeasurementConfig(object):
-    def __init__(self):
-        self._logger = logging.getLogger(__name__)
-        self._config = None
-        self.measurements = {}
+    def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
+        super(DooblrConfigError, self).__init__(*args, **kwargs)
 
     def load(self, filepath):
         with open(filepath, 'r') as config_file:
