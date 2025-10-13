@@ -68,7 +68,7 @@ class MainConfig(object):
         if isinstance(user, dict) and isinstance(default, dict):
             for k, v in default.items():
                 if k not in user:
-                    user[k] = v
+                    pass
                 else:
                     user[k] = self._dict_merge(user[k], v)
         return user
