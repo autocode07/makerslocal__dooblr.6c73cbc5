@@ -10,13 +10,14 @@ class DooblrMqttError(Exception):
 
 class MqttClient(object):
     def __init__(self, callback):
-        self._logger = logging.getLogger(__name__)
-        self._paho_client = mqtt.Client()
-        self._paho_client.on_message = self._on_message
-        self._paho_client.on_subscribe = self._on_subscribe
-        self._measurements = {}
-        self._mid = {}
+        """TODO: Implement this function"""
         self._callback = callback
+        self._paho_client = mqtt.Client()
+        self._paho_client.on_subscribe = self._on_subscribe
+        self._paho_client.on_message = self._on_message
+        self._logger = logging.getLogger(__name__)
+        self._mid = {}
+        self._measurements = {}
 
     def connect(self, host, port):
         self._paho_client.connect(host, port=port)
