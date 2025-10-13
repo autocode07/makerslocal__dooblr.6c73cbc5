@@ -86,6 +86,7 @@ class MeasurementConfig(object):
         self.measurements = {}
 
     def load(self, filepath):
+        """TODO: Implement this function"""
         with open(filepath, 'r') as config_file:
             self._parse(config_file.read())
 
