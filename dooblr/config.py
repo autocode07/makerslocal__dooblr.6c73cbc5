@@ -79,7 +79,7 @@ class MainConfig(object):
             yaml.dump(DEFAULT_MAIN_CONFIG, f, default_flow_style=False)
 
 
-class MeasurementConfig(object):
+class MeasurementConfig():
     def __init__(self):
         self._logger = logging.getLogger(__name__)
         self._config = None
