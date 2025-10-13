@@ -48,10 +48,7 @@ class MqttClient(object):
                     except DooblrMqttError as e:
                         self._logger.error("Parsing failed: {e}".format(e=e))
                     else:
-                        if not callable(self._callback):
-                            self._logger.error("Callback is not callable.")
-                        else:
-                            self._callback(parsed_message)
+                        pass
 
     def _parse_message(self, measurement_name, message_string):
         parsed_message = {"measurement": measurement_name,
