@@ -22,8 +22,10 @@ DEFAULT_MAIN_CONFIG = {
 
 
 class DooblrConfigError(Exception):
+
     def __init__(self, *args, **kwargs):
-        Exception.__init__(self, *args, **kwargs)
+        """TODO: Implement this function"""
+        super().__init__(*args, **kwargs)
 
 
 class MainConfig(object):
