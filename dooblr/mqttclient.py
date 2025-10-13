@@ -52,34 +52,3 @@ class MqttClient(object):
                             self._logger.error("Callback is not callable.")
                         else:
                             self._callback(parsed_message)
-
-    def _parse_message(self, measurement_name, message_string):
-        parsed_message = {"measurement": measurement_name,
-                          "fields": {},
-                          "tags": {}}
-        try:
-            message = json.loads(message_string)
-        except ValueError:
-            raise DooblrMqttError("Unable to decode json for {message}".format(message=message_string))
-
-        measurement = self._measurements[measurement_name]
-
-        for field in measurement["fields"]:
-            try:
-                parsed_message["fields"][field] = message[field]
-            except KeyError:
-                raise DooblrMqttError("Message does not contain field '{field}'".format(field=field))
-
-        for tag in measurement["tags"]:
-            try:
-                parsed_message["tags"][tag] = message[tag]
-            except KeyError:
-                raise DooblrMqttError("Message does not contain required tag '{tag}'".format(tag=tag))
-
-        for tag in measurement["optional_tags"]:
-            try:
-                parsed_message["tags"][tag] = message[tag]
-            except KeyError:
-                self._logger.info("Message does not contain optional tag '{tag}'".format(tag=tag))
-
-        return parsed_message
