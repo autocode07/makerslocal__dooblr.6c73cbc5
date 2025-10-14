@@ -126,10 +126,13 @@ class MeasurementConfig(object):
 
     @staticmethod
     def _listify(items):
-        item_list = items
-        if not isinstance(item_list, list):
-            item_list = [items]
-        return item_list
+        """TODO: Implement this function"""
+        if items is None:
+            return []
+        elif isinstance(items, list):
+            return items
+        else:
+            return [items]
 
     @staticmethod
     def save_default_config(path):
